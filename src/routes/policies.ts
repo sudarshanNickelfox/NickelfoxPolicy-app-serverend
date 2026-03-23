@@ -36,6 +36,8 @@ router.get('/', requireAuth(), async (req: Request, res: Response): Promise<void
       search: parsed.data.search,
       category: parsed.data.category,
       department: parsed.data.department,
+      date_from: parsed.data.date_from,
+      date_to: parsed.data.date_to,
       userId,
     });
 

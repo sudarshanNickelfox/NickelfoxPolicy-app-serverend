@@ -36,6 +36,8 @@ export interface GetPoliciesOptions {
   search?: string;
   category?: string;
   department?: string;
+  date_from?: string;
+  date_to?: string;
   userId: string;
 }
 
@@ -49,7 +51,7 @@ export interface GetPolicyByIdOptions {
  * requesting user has acknowledged it.
  */
 export async function getPolicies(opts: GetPoliciesOptions): Promise<PaginatedPolicies> {
-  const { page, limit, search, category, department, userId } = opts;
+  const { page, limit, search, category, department, date_from, date_to, userId } = opts;
   const offset = (page - 1) * limit;
 
   // Build base query
@@ -70,6 +72,14 @@ export async function getPolicies(opts: GetPoliciesOptions): Promise<PaginatedPo
 
   if (department) {
     query = query.eq('department', department);
+  }
+
+  if (date_from) {
+    query = query.gte('effective_date', date_from);
+  }
+
+  if (date_to) {
+    query = query.lte('effective_date', date_to);
   }
 
   const { data: policies, error, count } = await query;

@@ -15,8 +15,8 @@ export const paginationSchema = z.object({
   category: z.string().trim().optional(),
   department: z.string().trim().optional(),
   status: z.enum(['unread', 'read', 'acknowledged']).optional(),
-  date_from: z.string().datetime({ offset: true }).optional(),
-  date_to: z.string().datetime({ offset: true }).optional(),
+  date_from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date_from must be YYYY-MM-DD').optional(),
+  date_to: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date_to must be YYYY-MM-DD').optional(),
 });
 
 export const policyIdSchema = z.object({
